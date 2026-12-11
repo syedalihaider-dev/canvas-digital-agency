@@ -1,0 +1,211 @@
+.section {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: clip;
+  background: var(--c-ink);
+  color: var(--c-text-on-ink);
+  --aperture-mat: var(--c-ink);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--c-ink-2);
+}
+
+.aperture {
+  z-index: 1;
+}
+
+/* ---------------------------------------------------------------- Title --- */
+.inner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: calc(var(--header-h) + var(--sp-3)) var(--gutter) var(--sp-6);
+  pointer-events: none;
+}
+
+.kicker {
+  color: var(--c-text-on-ink-muted);
+}
+
+.title {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 11vw, 13rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.title > span {
+  will-change: transform;
+}
+
+.title :global(.t-serif) {
+  font-size: 1.1em;
+  color: var(--c-yellow);
+  letter-spacing: -0.02em;
+}
+
+/* The mark sits between the two words; the aperture camera fits it to this box. */
+.slot {
+  flex: none;
+  height: min(46vh, 30vw);
+  aspect-ratio: var(--mark-ratio);
+}
+
+/* ------------------------------------------------------------ Transport --- */
+.hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.transport {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: var(--sp-6);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  pointer-events: none;
+}
+
+.transport > * {
+  pointer-events: auto;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3rem;
+  padding: 0 1.2rem 0 1rem;
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.3s var(--ease-out);
+}
+
+.control:hover {
+  background: var(--c-paper);
+}
+
+/* Two bars = pause; bars morph into a play wedge via clip-path. */
+.icon {
+  position: relative;
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.icon i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 100% 50%, 0 100%);
+  transition: clip-path 0.35s var(--ease-out);
+}
+
+.icon[data-playing] i:first-child {
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%);
+}
+
+.icon[data-playing] i:last-child {
+  clip-path: polygon(65% 0, 100% 0, 100% 100%, 65% 100%);
+}
+
+.chapter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-width: 12rem;
+  color: var(--c-paper);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+}
+
+.chapterName {
+  display: inline-block;
+  animation: chapterIn 0.6s var(--ease-out);
+}
+
+.total {
+  color: var(--c-text-on-ink-muted);
+}
+
+@keyframes chapterIn {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: rgb(242 239 230 / 0.25);
+  overflow: hidden;
+}
+
+.progress {
+  position: absolute;
+  inset: 0;
+  background: var(--c-yellow);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* --------------------------------------------------------------- Mobile --- */
+@media (max-width: 899.98px) {
+  .title {
+    flex-direction: column;
+    gap: var(--sp-4);
+    font-size: clamp(3rem, 18vw, 7rem);
+  }
+
+  .slot {
+    height: min(34vh, 52vw);
+  }
+
+  .chapter {
+    min-width: 0;
+  }
+
+  .track {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aperture,
+  .inner {
+    display: none;
+  }
+}

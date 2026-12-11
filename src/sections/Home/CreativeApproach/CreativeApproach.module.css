@@ -1,0 +1,262 @@
+.section {
+  position: relative;
+  background: var(--c-ink);
+  color: var(--c-text-on-ink);
+}
+
+.stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+/* ----------------------------------------------------------------- Head --- */
+.head {
+  position: absolute;
+  top: calc(var(--header-h) + var(--sp-3));
+  left: var(--gutter);
+  z-index: 8;
+  display: grid;
+  gap: var(--sp-3);
+  max-width: 28rem;
+}
+
+.head > :first-child {
+  color: rgb(242 239 230 / 0.7);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 2.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.title em {
+  color: var(--c-yellow);
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------- Scenes --- */
+.scenes {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--c-ink-2);
+}
+
+.img {
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* Reading shade: the copy always sits on a quiet corner of the frame. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgb(11 11 10 / 0.82) 0%, rgb(11 11 10 / 0.2) 45%, rgb(11 11 10 / 0) 60%),
+    linear-gradient(180deg, rgb(11 11 10 / 0.55) 0%, rgb(11 11 10 / 0) 28%);
+}
+
+.copy {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(2rem, 6vh, 4rem);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  align-items: end;
+  gap: var(--sp-7);
+}
+
+.verb {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, min(11.5vw, 22vh), 14rem);
+  font-weight: 800;
+  font-stretch: 105%;
+  line-height: 0.84;
+  padding-top: 0.06em;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--c-paper);
+}
+
+.text {
+  display: grid;
+  gap: var(--sp-3);
+  padding-bottom: 0.4rem;
+}
+
+.text > :first-child {
+  color: var(--c-yellow);
+}
+
+.stageTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: rgb(242 239 230 / 0.82);
+}
+
+/* ---------------------------------------------------- Transition pieces --- */
+/* The DIGITAL band, swept across the stage. */
+.band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 6;
+  width: 18%;
+  background: var(--c-yellow);
+  visibility: hidden;
+  will-change: transform;
+}
+
+/* C and D corners that close in on the final scene. */
+.corner {
+  position: absolute;
+  z-index: 6;
+  width: 34vw;
+  height: 34vh;
+  visibility: hidden;
+  --t: clamp(14px, 1.6vw, 26px);
+  will-change: transform;
+}
+
+.cornerC {
+  top: 14vh;
+  left: 14vw;
+  border-top: var(--t) solid var(--c-yellow);
+  border-left: var(--t) solid var(--c-yellow);
+}
+
+.cornerD {
+  right: 14vw;
+  bottom: 14vh;
+  border-right: var(--t) solid var(--c-paper);
+  border-bottom: var(--t) solid var(--c-paper);
+}
+
+/* ---------------------------------------------------------------- Steps --- */
+.steps {
+  position: absolute;
+  top: calc(var(--header-h) + var(--sp-3));
+  right: var(--gutter);
+  z-index: 8;
+  display: grid;
+  gap: var(--sp-2);
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.steps li {
+  color: rgb(242 239 230 / 0.5);
+  transition: color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+
+.steps li[data-active] {
+  color: var(--c-yellow);
+  transform: translateX(-0.5rem);
+}
+
+.steps span {
+  margin-right: 0.4rem;
+}
+
+/* ------------------------------------------------- Mobile / reduced --- */
+@media (max-width: 899.98px), (prefers-reduced-motion: reduce) {
+  .stage {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: var(--sp-section) 0 var(--sp-7);
+  }
+
+  .head {
+    position: static;
+    max-width: none;
+    padding: 0 var(--gutter) var(--sp-7);
+  }
+
+  .title {
+    font-size: clamp(2.2rem, 9vw, 4.6rem);
+  }
+
+  .scenes {
+    position: static;
+    display: grid;
+    gap: var(--sp-8);
+  }
+
+  .scene {
+    position: relative;
+    inset: auto;
+    display: grid;
+    gap: var(--sp-5);
+  }
+
+  .layer {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 4 / 5;
+    margin: 0 var(--gutter);
+  }
+
+  .copy {
+    position: relative;
+    inset: auto;
+    margin-top: -5.5rem;
+    padding: 0 var(--gutter);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+
+  .verb {
+    font-size: clamp(3.6rem, 19vw, 8rem);
+  }
+
+  .band,
+  .corner,
+  .steps {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .layer {
+    aspect-ratio: 16 / 8;
+  }
+
+  .copy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+  }
+}

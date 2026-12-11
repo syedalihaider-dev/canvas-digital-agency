@@ -1,0 +1,342 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: clip;
+  background: var(--c-ink);
+  color: var(--c-text-on-ink);
+  --aperture-mat: var(--c-ink);
+}
+
+/* Entrance targets stay hidden until GSAP takes over (no flash before hydration). */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-intro="playing"]) .hero [data-reveal],
+  :global(html[data-intro="skip"]) .hero [data-reveal] {
+    visibility: hidden;
+  }
+}
+
+/* ---------------------------------------------------------- Media layers --- */
+.media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--c-ink-2);
+}
+
+/* Veil that lifts the closing line off the painting once the frame has opened. */
+.veil {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(70% 60% at 50% 50%, rgb(11 11 10 / 0.62) 0%, rgb(11 11 10 / 0.25) 100%);
+  pointer-events: none;
+}
+
+.aperture {
+  z-index: 1;
+}
+
+/* ---------------------------------------------------------------- Layout --- */
+.inner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  column-gap: var(--col-gap);
+  padding: calc(var(--header-h) + var(--sp-3)) var(--gutter) var(--sp-5);
+  pointer-events: none;
+}
+
+.inner a {
+  pointer-events: auto;
+}
+
+.topline {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  color: var(--c-text-on-ink-muted);
+}
+
+/* Where the mark sits at rest. The aperture camera fits the logo into this box. */
+.slot {
+  grid-column: 6 / -1;
+  grid-row: 2 / 4;
+  margin: clamp(1rem, 4vh, 3rem) 0 clamp(0.5rem, 2vh, 1.5rem);
+}
+
+/* ----------------------------------------------------------------- Title --- */
+.title {
+  grid-column: 1 / span 8;
+  grid-row: 3;
+  align-self: end;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, min(8.6vw, 15vh), 10.5rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.line {
+  --w: 100;
+  display: block;
+  font-stretch: calc(var(--w) * 1%);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.line em {
+  font-size: 1.04em;
+  color: var(--c-yellow);
+  letter-spacing: 0;
+  padding-right: 0.06em;
+}
+
+.band {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.06em;
+  padding: 0.07em 0.14em 0;
+  margin-left: -0.04em;
+}
+
+.bandFill {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0% 50%;
+  background: var(--c-yellow);
+  will-change: transform;
+}
+
+.bandText {
+  position: relative;
+  display: block;
+  color: var(--c-ink);
+}
+
+/* -------------------------------------------------------- Closing line --- */
+.after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: var(--header-h) var(--gutter);
+  pointer-events: none;
+}
+
+.afterText {
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 6.4vw, 7.4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--c-paper);
+}
+
+.afterText em {
+  color: var(--c-yellow);
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
+}
+
+/* ----------------------------------------------------------------- Aside --- */
+.aside {
+  grid-column: 7 / -1;
+  grid-row: 4;
+  align-self: end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--sp-6);
+  margin-top: var(--sp-6);
+}
+
+.intro {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--c-paper);
+  max-width: 34ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4) var(--sp-5);
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3.4rem;
+  padding: 0 1.4rem;
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-paper);
+  transform: translateX(-101%);
+  transition: transform 0.55s var(--ease-out);
+}
+
+.primary:hover::before,
+.primary:focus-visible::before {
+  transform: none;
+}
+
+.primary svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.primary:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.secondary {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-bottom: 0.3rem;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.5s var(--ease-out), color 0.3s;
+}
+
+.secondary:hover {
+  color: var(--c-yellow);
+  background-size: 30% 1px;
+}
+
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.scrollLine {
+  position: relative;
+  width: 3.5rem;
+  height: 1px;
+  background: var(--c-line-on-ink);
+  overflow: hidden;
+}
+
+.scrollLine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-yellow);
+  animation: cue 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes cue {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+
+/* ---------------------------------------------------------------- Bottom --- */
+.bottom {
+  grid-column: 1 / span 6;
+  grid-row: 4;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  margin-top: var(--sp-6);
+  color: var(--c-text-on-ink-muted);
+}
+
+/* --------------------------------------------------------------- Mobile --- */
+@media (max-width: 899.98px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(9rem, 1fr) auto auto auto;
+  }
+
+  .topline > :last-child {
+    display: none;
+  }
+
+  .slot {
+    grid-column: 1;
+    grid-row: 2;
+    margin: var(--sp-5) 0;
+  }
+
+  .title {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: clamp(2.6rem, 14vw, 7rem);
+  }
+
+  .aside {
+    grid-column: 1;
+    grid-row: 4;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    margin-top: var(--sp-5);
+    gap: var(--sp-5);
+  }
+
+  .bottom {
+    grid-column: 1;
+    grid-row: 5;
+    margin-top: var(--sp-5);
+  }
+
+  .scrollCue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .after,
+  .veil {
+    display: none;
+  }
+}

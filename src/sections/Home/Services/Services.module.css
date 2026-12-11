@@ -1,0 +1,412 @@
+.section {
+  position: relative;
+  /* clip (not hidden): keeps the sticky caption working while names slide in from off-canvas. */
+  overflow: clip;
+  background: var(--c-paper);
+  color: var(--c-text-on-paper);
+}
+
+.inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: var(--sp-section) var(--gutter) var(--sp-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+/* ----------------------------------------------------------------- Head --- */
+.head {
+  display: grid;
+  gap: var(--sp-5);
+  color: var(--c-text-on-paper);
+}
+
+.head > :first-child {
+  color: var(--c-text-on-paper-muted);
+}
+
+.title {
+  max-width: 17ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.6vw, 6.4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.title em {
+  font-size: 1.06em;
+  letter-spacing: -0.02em;
+}
+
+/* --------------------------------------------------------------- Poster --- */
+.poster {
+  display: grid;
+  gap: clamp(3.5rem, 9vw, 8rem);
+}
+
+.group {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: start;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line-on-paper);
+}
+
+.kicker {
+  grid-column: 1 / span 3;
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.kicker :global(.t-serif) {
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  line-height: 1;
+}
+
+.kicker :global(.t-label) {
+  color: var(--c-text-on-paper-muted);
+}
+
+.list {
+  grid-column: 4 / -1;
+  list-style: none;
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.name:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 4px;
+}
+
+.index {
+  flex: none;
+  color: var(--c-text-on-paper-muted);
+  transform: translateY(-0.3em);
+}
+
+.label {
+  display: block;
+  transition: color 0.4s var(--ease-out), background-color 0.4s var(--ease-out);
+}
+
+/* Say it — Instrument Serif, large and lyrical, each line offset. */
+.serif .label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2.8rem, 7vw, 8.6rem);
+  line-height: 1.02;
+  padding-bottom: 0.08em;
+  letter-spacing: -0.02em;
+}
+
+.serif + .serif {
+  margin-left: 10%;
+}
+
+.serif.isActive .label {
+  color: var(--c-ink);
+}
+
+.g_say .label {
+  color: var(--c-text-on-paper-muted);
+}
+
+.g_say .isActive .label {
+  color: var(--c-ink);
+}
+
+/* Build it — expanded caps, right-aligned, outlined until chosen. */
+.wide {
+  text-align: right;
+}
+
+.wide .name {
+  justify-content: flex-end;
+  padding: 0.12em 0;
+}
+
+.wide .label {
+  --w: 125;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: calc(var(--w) * 1%);
+  font-size: clamp(2rem, 5.2vw, 6.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--c-ink);
+  background: linear-gradient(var(--c-yellow), var(--c-yellow)) 100% 88% / 0% 0.22em no-repeat;
+  transition: color 0.4s var(--ease-out), background-size 0.6s var(--ease-out);
+}
+
+.wide.isActive .label {
+  color: var(--c-ink);
+  background-size: 100% 0.22em;
+}
+
+/* Grow it — condensed caps in a 2 × 2 grid; the chosen cell inverts. */
+.g_grow .list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--c-ink);
+  border-left: 1px solid var(--c-ink);
+}
+
+.grid {
+  border-right: 1px solid var(--c-ink);
+  border-bottom: 1px solid var(--c-ink);
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+
+.grid .name {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  min-height: clamp(10rem, 18vw, 17rem);
+  padding: var(--sp-5);
+}
+
+.grid .label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 62%;
+  font-size: clamp(2rem, 4.6vw, 5.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.grid.isActive {
+  background: var(--c-ink);
+  color: var(--c-yellow);
+}
+
+.grid.isActive .index {
+  color: var(--c-paper);
+}
+
+/* --------------------------------------------------------------- Detail --- */
+/* Desktop: the caption bar shows the detail; the region stays for assistive tech. */
+.detail {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.detailImage {
+  position: relative;
+  display: none;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid currentColor;
+}
+
+/* -------------------------------------------------------------- Caption --- */
+.caption {
+  position: sticky;
+  bottom: var(--sp-5);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-5);
+  padding: 1rem 1.25rem;
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.captionIndex {
+  color: var(--c-yellow);
+}
+
+.captionText {
+  overflow: hidden;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  animation: captionIn 0.5s var(--ease-out);
+}
+
+.captionText strong {
+  font-weight: 700;
+}
+
+.captionCta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-yellow);
+  white-space: nowrap;
+}
+
+@keyframes captionIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+
+/* ------------------------------------------------------------- Follower --- */
+.follow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: min(22vw, 340px);
+  aspect-ratio: var(--mark-ratio);
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.35s var(--ease-out), scale 0.5s var(--ease-out);
+}
+
+.section:has(.poster:hover) .follow {
+  opacity: 1;
+  scale: 1;
+}
+
+.followShape {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--mark-silhouette);
+  background: var(--c-yellow);
+}
+
+/* Duotone: the illustration printed in ink on the brand yellow. */
+.followImg {
+  object-fit: cover;
+  object-position: 50% 85%;
+  filter: grayscale(1) contrast(1.5) brightness(1.05);
+  mix-blend-mode: multiply;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.6s var(--ease-in-out);
+}
+
+.followImgActive {
+  z-index: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+@media (hover: none), (max-width: 899.98px) {
+  .follow {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------- Mobile --- */
+@media (max-width: 899.98px) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--sp-5);
+  }
+
+  .kicker,
+  .list {
+    grid-column: 1;
+  }
+
+  .serif + .serif {
+    margin-left: 0;
+  }
+
+  .g_grow .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid .name {
+    min-height: 0;
+    gap: var(--sp-4);
+  }
+
+  .wide .label {
+    -webkit-text-stroke-width: 1px;
+  }
+
+  /* Tap to open: the detail becomes an accordion under its name. */
+  .detail {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease-out);
+    text-align: left;
+  }
+
+  .isActive .detail {
+    grid-template-rows: 1fr;
+  }
+
+  .detailInner {
+    overflow: hidden;
+    min-height: 0;
+    display: grid;
+    gap: var(--sp-4);
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+
+  .isActive .detailInner {
+    padding: var(--sp-4) 0 var(--sp-5);
+  }
+
+  .grid .detailInner {
+    padding-inline: var(--sp-5);
+  }
+
+  .detailImage {
+    position: relative;
+    display: block;
+    width: min(100%, 22rem);
+    aspect-ratio: var(--mark-ratio);
+    clip-path: var(--mark-silhouette);
+    background: var(--c-yellow);
+  }
+
+  .detailImg {
+    object-fit: cover;
+    object-position: 50% 85%;
+    filter: grayscale(1) contrast(1.5);
+    mix-blend-mode: multiply;
+  }
+
+  .caption {
+    display: none;
+  }
+}

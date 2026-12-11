@@ -1,0 +1,64 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  pointer-events: none;
+}
+
+/* Hidden before paint for skipped intros — no flash, no layout cost. */
+:global(html[data-intro="skip"]) .preloader,
+:global(html[data-intro="done"]) .preloader {
+  display: none;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--c-ink);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+}
+
+.logo {
+  width: min(62vw, 440px);
+  /* Black DIGITAL letters stay hidden on ink until the band passes behind them. */
+  --logo-knock: var(--c-ink);
+}
+
+.logo :global([data-logo-letter]),
+.logo :global([data-logo="mark-d"] > *),
+.logo :global([data-logo="mark-c"] > *),
+.logo :global([data-logo="band"]) {
+  transform-box: fill-box;
+}
+
+.meta {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  color: var(--c-text-on-ink-muted);
+  opacity: 0;
+  text-align: center;
+}
+
+.metaTop {
+  top: calc(var(--gutter) + 0.5rem);
+}
+
+.metaBottom {
+  bottom: calc(var(--gutter) + 0.5rem);
+}
+
+.flood {
+  position: absolute;
+  inset: 0;
+  background: var(--c-yellow);
+  clip-path: inset(50% 50% 50% 50%);
+  will-change: clip-path;
+}

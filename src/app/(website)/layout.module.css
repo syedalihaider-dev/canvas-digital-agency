@@ -1,0 +1,6 @@
+/* Page content layer, above any decorative backdrops. */
+.main {
+  position: relative;
+  z-index: var(--z-content);
+  background: var(--c-ink);
+}

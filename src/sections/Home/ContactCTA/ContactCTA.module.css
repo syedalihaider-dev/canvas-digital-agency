@@ -1,0 +1,206 @@
+.section {
+  position: relative;
+  background: var(--c-ink);
+  color: var(--c-text-on-ink);
+}
+
+.inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: var(--sp-8) var(--gutter) var(--sp-section);
+}
+
+/* ----------------------------------------------------------------- Stage --- */
+.stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: clip;
+  --aperture-mat: var(--c-ink);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--c-ink-2);
+}
+
+.aperture {
+  z-index: 1;
+}
+
+/* Mirror of the hero: the mark on the left, the invitation on the right. */
+.stageInner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  padding: calc(var(--header-h) + var(--sp-6)) var(--gutter) var(--sp-7);
+  pointer-events: none;
+}
+
+.slot {
+  grid-column: 1 / span 6;
+  align-self: center;
+  height: min(58vh, 36vw);
+}
+
+.titleWrap {
+  grid-column: 7 / -1;
+  align-self: center;
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.kicker {
+  color: var(--c-yellow);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, min(8.4vw, 15vh), 10rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.line {
+  display: block;
+  width: fit-content;
+}
+
+.line:nth-child(2) {
+  margin-left: 8%;
+}
+
+.q {
+  color: var(--c-yellow);
+}
+
+.band {
+  position: relative;
+  display: inline-block;
+  padding: 0.07em 0.14em 0;
+}
+
+.bandFill {
+  position: absolute;
+  inset: 0;
+  background: var(--c-yellow);
+  transform-origin: 0 50%;
+}
+
+.bandText {
+  position: relative;
+  display: block;
+  color: var(--c-ink);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-size: 1.08em;
+  line-height: 0.86;
+}
+
+/* ------------------------------------------------------------------ Grid --- */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--sp-7) calc(var(--col-gap) * 4);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--c-line-on-ink);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-5);
+}
+
+.note {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.note em {
+  text-transform: none;
+  color: var(--c-yellow);
+}
+
+.copy {
+  max-width: 36ch;
+  color: var(--c-text-on-ink-muted);
+}
+
+.email {
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  font-weight: 700;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--c-yellow);
+  transition: color 0.3s;
+}
+
+.email:hover {
+  color: var(--c-yellow);
+}
+
+.offices {
+  display: grid;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+.offices dt {
+  color: var(--c-text-on-ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+.offices dd {
+  margin: 0;
+}
+
+@media (max-width: 899.98px) {
+  .stageInner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .slot,
+  .titleWrap {
+    grid-column: 1;
+  }
+
+  .slot {
+    height: auto;
+    align-self: stretch;
+    margin: var(--sp-5) 0;
+  }
+
+  .title {
+    font-size: clamp(2.8rem, 15vw, 6rem);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

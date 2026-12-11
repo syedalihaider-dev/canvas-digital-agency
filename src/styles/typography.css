@@ -1,0 +1,72 @@
+/*
+ * Typography primitives shared across sections. Archivo's width axis (wdth
+ * 62–125) is the brand's "kinetic" voice: condensed for density, expanded for
+ * emphasis. Instrument Serif italic is reserved for single accent words.
+ */
+.t-mega,
+.t-display,
+.t-h1,
+.t-h2,
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  font-stretch: 100%;
+}
+
+.t-mega {
+  font-size: var(--fs-mega);
+  font-stretch: 112%;
+}
+
+.t-display {
+  font-size: var(--fs-display);
+}
+
+.t-h1 {
+  font-size: var(--fs-h1);
+}
+
+.t-h2 {
+  font-size: var(--fs-h2);
+  line-height: 0.92;
+}
+
+.t-h3 {
+  font-size: var(--fs-h3);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.t-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.t-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.t-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* SplitText line masks */
+.split-mask {
+  overflow: clip;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}

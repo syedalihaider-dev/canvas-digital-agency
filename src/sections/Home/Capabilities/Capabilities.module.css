@@ -1,0 +1,291 @@
+.section {
+  position: relative;
+  overflow: clip;
+  padding: var(--sp-section) 0;
+  background: var(--c-paper);
+  color: var(--c-text-on-paper);
+}
+
+.inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ----------------------------------------------------------------- Head --- */
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: var(--sp-5);
+  margin-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.head > :first-child {
+  grid-column: 1 / span 3;
+  color: var(--c-text-on-paper-muted);
+}
+
+.title {
+  grid-column: 4 / -1;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.6vw, 6.4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.title em {
+  font-size: 1.06em;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  grid-column: 4 / span 6;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--c-text-on-paper-muted);
+}
+
+/* ----------------------------------------------------------------- Rows --- */
+.rows {
+  list-style: none;
+  border-top: 1px solid var(--c-ink);
+}
+
+.row {
+  position: relative;
+  border-bottom: 1px solid var(--c-ink);
+  transition: background-color 0.45s var(--ease-out), color 0.45s var(--ease-out);
+}
+
+.rowButton {
+  display: block;
+  width: 100%;
+  padding: clamp(0.5rem, 1.2vw, 1.1rem) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.rowButton:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: -4px;
+}
+
+.marquee {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.track {
+  display: inline-flex;
+  will-change: transform;
+}
+
+.seq {
+  --gap: clamp(1rem, 2.2vw, 2.4rem);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap);
+  padding-right: var(--gap);
+}
+
+.word {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 10vw, 12rem);
+  font-weight: 800;
+  font-stretch: 115%;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.skill {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.6rem, 3.6vw, 4.2rem);
+  line-height: 1;
+  color: var(--c-text-on-paper-muted);
+  transition: color 0.45s var(--ease-out);
+}
+
+.dot {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--c-yellow);
+  outline: 1px solid var(--c-ink);
+}
+
+.chip {
+  position: relative;
+  flex: none;
+  height: clamp(3rem, 8vw, 9.5rem);
+  aspect-ratio: var(--mark-ratio);
+  clip-path: var(--mark-silhouette);
+  background: var(--c-ink);
+}
+
+.chipImg {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15);
+  transition: filter 0.6s var(--ease-out);
+}
+
+.isOpen {
+  background: var(--c-ink);
+  color: var(--c-yellow);
+}
+
+.isOpen .skill {
+  color: var(--c-paper);
+}
+
+.isOpen .dot {
+  outline-color: var(--c-yellow);
+}
+
+.isOpen .chipImg {
+  filter: none;
+}
+
+/* Brief — floats over the running line on desktop (no layout shift). */
+.brief {
+  position: absolute;
+  top: 50%;
+  right: var(--gutter);
+  z-index: 2;
+  width: min(30rem, 38vw);
+  translate: 0 -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-out), translate 0.5s var(--ease-out);
+}
+
+.isOpen .brief {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+.briefInner {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  background: var(--c-yellow);
+  color: var(--c-ink);
+}
+
+.briefInner p {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.briefInner ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  list-style: none;
+  font-size: var(--fs-small);
+}
+
+.briefInner li::before {
+  content: "+ ";
+}
+
+/* ------------------------------------------------------------- Outcomes --- */
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.outcomes > :first-child {
+  grid-column: 1 / span 3;
+  color: var(--c-text-on-paper-muted);
+  padding-top: 0.8em;
+}
+
+.outcomes ul {
+  grid-column: 4 / -1;
+  list-style: none;
+}
+
+.outcomeMask {
+  overflow: clip;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 5.8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.outcomeMask > span {
+  display: inline-flex;
+  gap: 0.3em;
+}
+
+.arrow {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--c-yellow);
+  -webkit-text-stroke: 1px var(--c-ink);
+}
+
+/* --------------------------------------------------------------- Mobile --- */
+@media (max-width: 899.98px) {
+  .head,
+  .outcomes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .head > *,
+  .outcomes > *,
+  .outcomes ul {
+    grid-column: 1 / -1;
+  }
+
+  /* Tap to open: the brief becomes an accordion beneath its line. */
+  .brief {
+    position: static;
+    width: auto;
+    translate: none;
+    opacity: 1;
+    pointer-events: auto;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease-out);
+  }
+
+  .isOpen .brief {
+    grid-template-rows: 1fr;
+    translate: none;
+  }
+
+  .briefInner {
+    overflow: hidden;
+    min-height: 0;
+    padding: 0 var(--gutter);
+    background: none;
+    color: var(--c-paper);
+  }
+
+  .isOpen .briefInner {
+    padding: var(--sp-3) var(--gutter) var(--sp-5);
+  }
+
+  .briefInner :global(.t-label) {
+    color: var(--c-yellow);
+  }
+}

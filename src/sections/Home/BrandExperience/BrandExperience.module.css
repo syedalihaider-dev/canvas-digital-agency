@@ -1,0 +1,128 @@
+.section {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: clip;
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  --aperture-c: var(--c-ink);
+  --aperture-d: var(--c-ink);
+}
+
+/* Where the assembled mark lands. */
+.slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: min(46vh, 34vw);
+  aspect-ratio: var(--mark-ratio);
+  translate: -50% -50%;
+}
+
+.mark {
+  z-index: 1;
+}
+
+.mark :global([data-piece]) {
+  will-change: transform;
+}
+
+.rows {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--header-h) var(--gutter);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, min(8.6vw, 15vh), 10.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.row {
+  display: block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.row:nth-of-type(3) {
+  align-self: flex-end;
+}
+
+.row:nth-of-type(4) {
+  margin-left: 6vw;
+}
+
+.row em {
+  font-size: 1.08em;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.sign {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--sp-6);
+  z-index: 3;
+}
+
+/* --------------------------------------------------------------- Mobile --- */
+@media (max-width: 899.98px) {
+  .section {
+    height: auto;
+    min-height: 0;
+    display: grid;
+    gap: var(--sp-6);
+    padding: var(--sp-section) var(--gutter);
+  }
+
+  .rows {
+    position: relative;
+    inset: auto;
+    padding: 0;
+    font-size: clamp(2.2rem, 11vw, 4.6rem);
+  }
+
+  .row {
+    white-space: normal;
+  }
+
+  .row:nth-of-type(3) {
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .row:nth-of-type(4) {
+    margin-left: 0;
+  }
+
+  .slot {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    justify-self: center;
+    height: auto;
+    width: min(70vw, 20rem);
+    margin: var(--sp-6) 0;
+    order: 2;
+  }
+
+  .sign {
+    position: static;
+    order: 3;
+  }
+}
+
+/* Without motion the line and the mark share the frame: the mark steps back. */
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .mark {
+    opacity: 0.14;
+  }
+}

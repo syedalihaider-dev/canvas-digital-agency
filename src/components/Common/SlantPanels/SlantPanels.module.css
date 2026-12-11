@@ -1,0 +1,42 @@
+/*
+ * --run is half the horizontal travel of the seam over the panel height:
+ * (312.8 - 297.3) / (45.4 - 6) of the C's terminal ≈ 0.393, so the seam drops
+ * 0.393 × height across. Expressed against the viewport height (panels are pinned).
+ */
+.panels {
+  --run: calc(0.393 * 50vh);
+  --run: calc(0.393 * 50svh);
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  /* Hidden until a section positions it (gsap: xPercent ±101 + visibility). */
+  visibility: hidden;
+}
+
+.c,
+.edge {
+  clip-path: polygon(0 0, calc(50% + var(--run)) 0, calc(50% - var(--run)) 100%, 0 100%);
+}
+
+.c {
+  background: var(--panel-c, var(--c-ink));
+}
+
+.edge {
+  background: var(--panel-edge, var(--c-yellow));
+  /* The yellow sits a hair ahead of the C panel: the logo's yellow, leading. */
+  margin-left: 1.1vw;
+}
+
+.d {
+  background: var(--panel-d, var(--c-ink));
+  clip-path: polygon(calc(50% + var(--run)) 0, 100% 0, 100% 100%, calc(50% - var(--run)) 100%);
+}

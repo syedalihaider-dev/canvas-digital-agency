@@ -1,0 +1,99 @@
+/*
+ * Canvas Digital — design tokens.
+ * Derived from the logo: signal yellow (#F9E200) on ink black, with white
+ * letterforms. Ivory "paper" is introduced as the editorial counterpart so the
+ * site can alternate between canvas (dark) and paper (light) surfaces.
+ */
+:root {
+  /* Brand */
+  --c-yellow: #f9e200;
+  --c-yellow-deep: #e3d330; /* secondary yellow used on the existing site */
+  --c-yellow-ochre: #877f38; /* muted yellow for lines on dark surfaces */
+
+  /* Surfaces */
+  --c-ink: #0b0b0a;
+  --c-ink-2: #141412;
+  --c-ink-3: #1e1d1a;
+  --c-paper: #f2efe6;
+  --c-paper-2: #e7e3d6;
+  --c-white: #ffffff;
+
+  /* Text */
+  --c-text-on-ink: #f2efe6;
+  --c-text-on-ink-muted: #8d8a80;
+  --c-text-on-paper: #0b0b0a;
+  --c-text-on-paper-muted: #5f5c55;
+
+  /* Lines */
+  --c-line-on-ink: rgb(242 239 230 / 0.14);
+  --c-line-on-paper: rgb(11 11 10 / 0.14);
+
+  /* Feedback */
+  --c-error: #ff5a3c;
+  --c-success: var(--c-yellow);
+
+  /* Typography families (wired to next/font variables in layout) */
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-body: var(--font-archivo), Arial, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+
+  /* Fluid type scale */
+  --fs-mega: clamp(3.4rem, 13.2vw, 15.5rem);
+  --fs-display: clamp(2.8rem, 8.4vw, 9.5rem);
+  --fs-h1: clamp(2.4rem, 6vw, 6.4rem);
+  --fs-h2: clamp(2rem, 4.4vw, 4.6rem);
+  --fs-h3: clamp(1.45rem, 2.4vw, 2.4rem);
+  --fs-lead: clamp(1.15rem, 1.6vw, 1.5rem);
+  --fs-body: clamp(0.98rem, 1.05vw, 1.08rem);
+  --fs-small: 0.875rem;
+  --fs-micro: 0.72rem;
+
+  /* Spacing — 4px base, fluid section rhythm */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-section: clamp(5.5rem, 12vw, 11rem);
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --max-w: 1680px;
+
+  /* Grid */
+  --cols: 12;
+  --col-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+
+  /* Shape — Canvas Digital is geometric: hard edges, no pills. */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --border-w: 1px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 0.25s;
+  --dur-base: 0.5s;
+  --dur-slow: 0.9s;
+
+  /* Layers */
+  --z-content: 1;
+  --z-header: 50;
+  --z-menu: 60;
+  --z-cursor: 90;
+  --z-preloader: 100;
+
+  /*
+   * The mark's outer silhouette (see lib/mark.ts SILHOUETTE) as a clip-path,
+   * normalised to its bounding box. Elements using it should keep the mark's
+   * aspect ratio: --mark-ratio.
+   */
+  --mark-silhouette: polygon(0% 0%, 62.7% 0%, 56.8% 17.2%, 56.8% 22.8%, 100% 22.8%, 100% 100%, 32.4% 100%, 32.4% 71.2%, 0% 71.2%);
+  --mark-ratio: 260.3 / 228.5;
+
+  /* Header */
+  --header-h: clamp(4.25rem, 6vw, 5.5rem);
+}

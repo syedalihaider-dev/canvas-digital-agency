@@ -1,0 +1,19 @@
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fg {
+  fill: var(--logo-fg, var(--c-white));
+  transition: fill var(--dur-base) var(--ease-out);
+}
+
+.accent {
+  fill: var(--logo-accent, var(--c-yellow));
+}
+
+.knock {
+  fill: var(--logo-knock, var(--c-ink));
+}
